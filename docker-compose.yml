@@ -1,0 +1,50 @@
+version: '3.8'
+services:
+  postgres-slack:
+    image: postgres:16-alpine
+    container_name: mono-postgres-slack
+    environment:
+      POSTGRES_USER: slack
+      POSTGRES_PASSWORD: slack_pass
+      POSTGRES_DB: slack_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - slack_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slack -d slack_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  postgres-github:
+    image: postgres:16-alpine
+    container_name: mono-postgres-github
+    environment:
+      POSTGRES_USER: github
+      POSTGRES_PASSWORD: github_pass
+      POSTGRES_DB: github_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - github_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U github -d github_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: mono-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  slack_pg_data:
+  github_pg_data:
