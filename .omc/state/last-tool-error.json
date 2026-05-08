@@ -1,0 +1,7 @@
+{
+  "tool_name": "Bash",
+  "tool_input_preview": "{\"command\":\"git init --git-dir=/Users/danielsilva/Slack, GitHub, AI/github-app/.git --work-tree=/Users/danielsilva/Slack, GitHub, AI/github-app\",\"description\":\"Init github-app git repo\"}",
+  "error": "Exit code 129\nerror: unknown option `git-dir=/Users/danielsilva/Slack,'\nusage: git init [-q | --quiet] [--bare] [--template=<template-directory>]\n                [--separate-git-dir <git-dir>] [--object-format=<format>]\n                [--ref-format=<format>]\n                [-b <branch-name> | --initial-branch=<branch-name>]\n                [--shared[=<permissions>]] [<directory>]\n\n    --[no-]template <template-directory>\n                          directory from which templates will be used\n   ...",
+  "timestamp": "2026-05-08T11:15:01.022Z",
+  "retry_count": 12
+}
